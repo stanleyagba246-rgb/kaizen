@@ -13,14 +13,13 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  const supabase = createClient();
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setMessage("");
     setLoading(true);
 
+    const supabase = createClient();
     try {
       if (isSignUp) {
         const { error } = await supabase.auth.signUp({
