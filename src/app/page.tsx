@@ -43,6 +43,14 @@ export default function Home() {
   const [selectedHabitId, setSelectedHabitId] = useState<string | null>(null);
   const recentDates = getRecentDates(5);
 
+  // Client-side auth guard
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) window.location.href = "/login";
+    });
+  }, []);
+
   const fetchHabits = useCallback(async () => {
     try {
       const res = await fetch("/api/habits");
